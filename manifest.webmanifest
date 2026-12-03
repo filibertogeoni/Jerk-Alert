@@ -1,0 +1,14 @@
+{
+  "name": "Jerk Alert",
+  "short_name": "Jerk Alert",
+  "description": "Sounds an alarm when the phone is jerked out of your pocket.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jerk Alert">
+  <title>Jerk Alert</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="idle">
+  <!-- Text comes from the STRINGS table in app.js, keyed by data-i18n. -->
+  <div id="langToggle" class="lang" role="group" data-i18n-aria="language">
+    <button type="button" data-lang="it">IT</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+
+  <main id="main">
+    <header>
+      <h1>Jerk Alert</h1>
+      <p class="tag" data-i18n="tagline"></p>
+    </header>
+
+    <div id="warnings" aria-live="polite"></div>
+
+    <section class="card">
+      <div class="row">
+        <span class="label" data-i18n="motion"></span>
+        <span id="motionReadout" class="mono" data-i18n="waiting"></span>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div id="meterFill"></div>
+        <div id="meterThreshold"></div>
+      </div>
+      <label class="row" for="sensitivity">
+        <span class="label" data-i18n="sensitivity"></span>
+        <span id="sensitivityValue" class="mono"></span>
+      </label>
+      <input type="range" id="sensitivity" min="1" max="10" step="1">
+      <p class="hint" data-i18n="sensitivityHint"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <span class="label" data-i18n="alarmSound"></span>
+        <span id="soundName" class="ellipsis" data-i18n="siren"></span>
+      </div>
+      <div class="buttons">
+        <label class="btn" for="soundFile" data-i18n="chooseFile"></label>
+        <input type="file" id="soundFile" class="visually-hidden" accept="audio/*">
+        <button type="button" class="btn" id="testSound" data-i18n="test"></button>
+        <button type="button" class="btn ghost" id="resetSound" data-i18n="useSiren" hidden></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="row" for="delay">
+        <span class="label" data-i18n="armingDelay"></span>
+        <select id="delay">
+          <option value="0" data-i18n="none"></option>
+          <option value="3">3 s</option>
+          <option value="5">5 s</option>
+          <option value="10">10 s</option>
+          <option value="20">20 s</option>
+        </select>
+      </label>
+      <p class="hint" data-i18n="delayHint"></p>
+    </section>
+
+    <button type="button" id="armBtn" class="btn primary big" data-i18n="arm"></button>
+    <p class="foot" data-i18n="foot"></p>
+  </main>
+
+  <div id="armedView" class="overlay" hidden>
+    <p id="armedStatus" class="armed-status" data-i18n="armed"></p>
+    <p id="armedSub" class="armed-sub" data-i18n="pocket"></p>
+    <button type="button" id="disarmBtn" class="hold">
+      <span class="hold-fill"></span>
+      <span class="hold-text" data-i18n="holdToDisarm"></span>
+    </button>
+  </div>
+
+  <div id="alarmView" class="overlay alarm" hidden>
+    <button type="button" id="stopBtn" data-i18n-aria="stopAria">STOP</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
